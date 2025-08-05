@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Village Scene</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .scene {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 50%, #90EE90 100%);
+            animation: skyTransition 20s infinite;
+        }
+
+        @keyframes skyTransition {
+            0%, 25% { background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 50%, #90EE90 100%); }
+            30%, 70% { background: linear-gradient(to bottom, #696969 0%, #778899 50%, #808080 100%); }
+            75%, 100% { background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 50%, #90EE90 100%); }
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            top: 80px;
+            right: 120px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #FFD700 60%, #FFA500 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px #FFD700;
+            animation: sunAnimation 20s infinite;
+        }
+
+        @keyframes sunAnimation {
+            0%, 25% { opacity: 1; transform: scale(1); }
+            30%, 70% { opacity: 0.3; transform: scale(0.8); }
+            75%, 100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.8;
+            animation: cloudFloat 15s infinite linear;
+        }
+
+        .cloud:before,
+        .cloud:after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+        }
+
+        .cloud1 {
+            width: 80px;
+            height: 40px;
+            top: 60px;
+            left: 200px;
+            animation: cloud1Animation 20s infinite, cloudFloat 25s infinite linear;
+        }
+
+        .cloud1:before {
+            top: -20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+        }
+
+        .cloud1:after {
+            top: -10px;
+            right: 15px;
+            width: 40px;
+            height: 30px;
+        }
+
+        .cloud2 {
+            width: 60px;
+            height: 30px;
+            top: 100px;
+            right: 300px;
+            animation: cloud2Animation 20s infinite, cloudFloat 20s infinite linear reverse;
+        }
+
+        .cloud2:before {
+            top: -15px;
+            left: 15px;
+            width: 35px;
+            height: 35px;
+        }
+
+        .cloud2:after {
+            top: -8px;
+            right: 10px;
+            width: 25px;
+            height: 25px;
+        }
+
+        @keyframes cloud1Animation {
+            0%, 25% { background: white; opacity: 0.8; }
+            30%, 70% { background: #2F4F4F; opacity: 0.9; }
+            75%, 100% { background: white; opacity: 0.8; }
+        }
+
+        @keyframes cloud2Animation {
+            0%, 25% { background: white; opacity: 0.8; }
+            30%, 70% { background: #2F4F4F; opacity: 0.9; }
+            75%, 100% { background: white; opacity: 0.8; }
+        }
+
+        @keyframes cloudFloat {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(100px); }
+        }
+
+        /* Rain */
+        .rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            animation: rainAnimation 20s infinite;
+        }
+
+        @keyframes rainAnimation {
+            0%, 30% { opacity: 0; }
+            35%, 65% { opacity: 1; }
+            70%, 100% { opacity: 0; }
+        }
+
+        .raindrop {
+            position: absolute;
+            width: 2px;
+            height: 15px;
+            background: linear-gradient(to bottom, transparent, #4682B4);
+            border-radius: 0 0 2px 2px;
+            animation: falling 0.5s infinite linear;
+        }
+
+        @keyframes falling {
+            0% { transform: translateY(-20px); opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* Rainbow */
+        .rainbow {
+            position: absolute;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 200px;
+            border-radius: 400px 400px 0 0;
+            background: conic-gradient(from 180deg at 50% 100%, 
+                transparent 0deg, 
+                #ff0000 30deg, 
+                #ff8c00 60deg, 
+                #ffd700 90deg, 
+                #32cd32 120deg, 
+                #1e90ff 150deg, 
+                #8a2be2 180deg, 
+                transparent 210deg);
+            opacity: 0;
+            animation: rainbowAnimation 20s infinite;
+        }
+
+        @keyframes rainbowAnimation {
+            0%, 75% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+            80%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+        }
+
+        /* Ground and grass */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to bottom, #90EE90 0%, #228B22 100%);
+        }
+
+        .grass {
+            position: absolute;
+            bottom: 30%;
+            width: 100%;
+            height: 60px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><path d="M0,15 Q10,5 20,15 Q30,5 40,15 Q50,5 60,15 Q70,5 80,15 Q90,5 100,15 L100,20 L0,20 Z" fill="%2332CD32"/></svg>') repeat-x;
+            background-size: 100px 20px;
+        }
+
+        /* Road */
+        .road {
+            position: absolute;
+            bottom: 30%;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(to bottom, #696969 0%, #2F2F2F 100%);
+            border-top: 3px solid #555;
+            border-bottom: 3px solid #555;
+        }
+
+        .road-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 4px;
+            background: repeating-linear-gradient(to right, #FFF 0px, #FFF 30px, transparent 30px, transparent 60px);
+        }
+
+        /* House */
+        .house {
+            position: absolute;
+            bottom: 38%;
+            right: 20%;
+            width: 280px;
+            height: 180px;
+        }
+
+        .house-base {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #F5DEB3 0%, #D2B48C 50%, #CD853F 100%);
+            border: 3px solid #8B4513;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .roof {
+            position: absolute;
+            top: 0;
+            left: -30px;
+            width: 0;
+            height: 0;
+            border-left: 170px solid transparent;
+            border-right: 170px solid transparent;
+            border-bottom: 80px solid #8B0000;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .roof-ridge {
+            position: absolute;
+            top: 76px;
+            left: -25px;
+            width: 330px;
+            height: 8px;
+            background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+            border-radius: 4px;
+        }
+
+        .chimney {
+            position: absolute;
+            top: 20px;
+            right: 60px;
+            width: 25px;
+            height: 50px;
+            background: linear-gradient(135deg, #696969 0%, #2F2F2F 100%);
+            border: 2px solid #1C1C1C;
+        }
+
+        .chimney-cap {
+            position: absolute;
+            top: -8px;
+            left: -4px;
+            width: 33px;
+            height: 12px;
+            background: #2F2F2F;
+            border: 2px solid #1C1C1C;
+            border-radius: 2px;
+        }
+
+        .door {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 75px;
+            background: linear-gradient(135deg, #8B4513 0%, #654321 50%, #4A4A4A 100%);
+            border: 3px solid #2F2F2F;
+            border-bottom: none;
+        }
+
+        .door-knob {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            width: 6px;
+            height: 6px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .door-panels {
+            position: absolute;
+            top: 10px;
+            left: 5px;
+            right: 5px;
+            bottom: 10px;
+            border: 1px solid #2F2F2F;
+        }
+
+        .door-panels:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #2F2F2F;
+        }
+
+        .window {
+            position: absolute;
+            background: linear-gradient(135deg, #87CEEB 0%, #4682B4 100%);
+            border: 3px solid #2F4F4F;
+            border-radius: 5px;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.3);
+        }
+
+        .window1 {
+            top: 25px;
+            left: 40px;
+            width: 35px;
+            height: 35px;
+        }
+
+        .window2 {
+            top: 25px;
+            right: 40px;
+            width: 35px;
+            height: 35px;
+        }
+
+        .window3 {
+            top: 70px;
+            left: 40px;
+            width: 35px;
+            height: 25px;
+        }
+
+        .window4 {
+            top: 70px;
+            right: 40px;
+            width: 35px;
+            height: 25px;
+        }
+
+        .window-cross {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 2px;
+            background: #2F4F4F;
+        }
+
+        .window-cross:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(90deg);
+            width: 100%;
+            height: 2px;
+            background: #2F4F4F;
+        }
+
+        .window-sill {
+            position: absolute;
+            bottom: -5px;
+            left: -3px;
+            right: -3px;
+            height: 8px;
+            background: linear-gradient(135deg, #F5DEB3 0%, #D2B48C 100%);
+            border-radius: 0 0 3px 3px;
+        }
+
+        /* Trees */
+        .tree {
+            position: absolute;
+            bottom: 40%;
+        }
+
+        .tree1 {
+            left: 10%;
+        }
+
+        .trunk {
+            position: relative;
+            width: 20px;
+            height: 60px;
+            background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
+            margin: 0 auto;
+        }
+
+        .leaves {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #32CD32 30%, #228B22 70%);
+            border-radius: 50%;
+        }
+
+        .fruit {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: fruitSway 3s infinite ease-in-out;
+        }
+
+        .fruit1 {
+            top: 10px;
+            left: 20px;
+            background: #FF6347;
+        }
+
+        .fruit2 {
+            top: 25px;
+            right: 15px;
+            background: #FFA500;
+            animation-delay: 1s;
+        }
+
+        .fruit3 {
+            bottom: 15px;
+            left: 35px;
+            background: #FF1493;
+            animation-delay: 2s;
+        }
+
+        @keyframes fruitSway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Birds */
+        .birds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            animation: birdsAnimation 20s infinite;
+        }
+
+        @keyframes birdsAnimation {
+            0%, 80% { opacity: 0; }
+            85%, 100% { opacity: 1; }
+        }
+
+        .bird {
+            position: absolute;
+            font-size: 20px;
+            color: #2F4F4F;
+            animation: birdFly 8s infinite linear;
+        }
+
+        .bird1 {
+            top: 150px;
+            left: -50px;
+            animation-delay: 0s;
+        }
+
+        .bird2 {
+            top: 180px;
+            left: -80px;
+            animation-delay: 2s;
+        }
+
+        .bird3 {
+            top: 120px;
+            left: -30px;
+            animation-delay: 4s;
+        }
+
+        @keyframes birdFly {
+            0% { transform: translateX(-50px); }
+            100% { transform: translateX(calc(100vw + 50px)); }
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <!-- Sky elements -->
+        <div class="sun"></div>
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="rainbow"></div>
+        
+        <!-- Weather effects -->
+        <div class="rain">
+            <div class="raindrop" style="left: 5%; animation-delay: 0s;"></div>
+            <div class="raindrop" style="left: 10%; animation-delay: 0.1s;"></div>
+            <div class="raindrop" style="left: 15%; animation-delay: 0.2s;"></div>
+            <div class="raindrop" style="left: 20%; animation-delay: 0.3s;"></div>
+            <div class="raindrop" style="left: 25%; animation-delay: 0.4s;"></div>
+            <div class="raindrop" style="left: 30%; animation-delay: 0.1s;"></div>
+            <div class="raindrop" style="left: 35%; animation-delay: 0.2s;"></div>
+            <div class="raindrop" style="left: 40%; animation-delay: 0.3s;"></div>
+            <div class="raindrop" style="left: 45%; animation-delay: 0.4s;"></div>
+            <div class="raindrop" style="left: 50%; animation-delay: 0s;"></div>
+            <div class="raindrop" style="left: 55%; animation-delay: 0.1s;"></div>
+            <div class="raindrop" style="left: 60%; animation-delay: 0.2s;"></div>
+            <div class="raindrop" style="left: 65%; animation-delay: 0.3s;"></div>
+            <div class="raindrop" style="left: 70%; animation-delay: 0.4s;"></div>
+            <div class="raindrop" style="left: 75%; animation-delay: 0.1s;"></div>
+            <div class="raindrop" style="left: 80%; animation-delay: 0.2s;"></div>
+            <div class="raindrop" style="left: 85%; animation-delay: 0.3s;"></div>
+            <div class="raindrop" style="left: 90%; animation-delay: 0.4s;"></div>
+            <div class="raindrop" style="left: 95%; animation-delay: 0s;"></div>
+            <div class="raindrop" style="left: 8%; animation-delay: 0.15s;"></div>
+            <div class="raindrop" style="left: 18%; animation-delay: 0.25s;"></div>
+            <div class="raindrop" style="left: 28%; animation-delay: 0.35s;"></div>
+            <div class="raindrop" style="left: 38%; animation-delay: 0.45s;"></div>
+            <div class="raindrop" style="left: 48%; animation-delay: 0.05s;"></div>
+            <div class="raindrop" style="left: 58%; animation-delay: 0.15s;"></div>
+            <div class="raindrop" style="left: 68%; animation-delay: 0.25s;"></div>
+            <div class="raindrop" style="left: 78%; animation-delay: 0.35s;"></div>
+            <div class="raindrop" style="left: 88%; animation-delay: 0.45s;"></div>
+        </div>
+        
+        <!-- Birds -->
+        <div class="birds">
+            <div class="bird bird1">🕊</div>
+            <div class="bird bird2">🕊</div>
+            <div class="bird bird3">🕊</div>
+        </div>
+        
+        <!-- Ground elements -->
+        <div class="ground"></div>
+        <div class="grass"></div>
+        <div class="road">
+            <div class="road-line"></div>
+        </div>
+        
+        <!-- House -->
+        <div class="house">
+            <div class="chimney">
+                <div class="chimney-cap"></div>
+            </div>
+            <div class="roof"></div>
+            <div class="roof-ridge"></div>
+            <div class="house-base">
+                <div class="window window1">
+                    <div class="window-cross"></div>
+                    <div class="window-sill"></div>
+                </div>
+                <div class="window window2">
+                    <div class="window-cross"></div>
+                    <div class="window-sill"></div>
+                </div>
+                <div class="window window3">
+                    <div class="window-cross"></div>
+                    <div class="window-sill"></div>
+                </div>
+                <div class="window window4">
+                    <div class="window-cross"></div>
+                    <div class="window-sill"></div>
+                </div>
+                <div class="door">
+                    <div class="door-panels"></div>
+                    <div class="door-knob"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trees -->
+        <div class="tree tree1">
+            <div class="trunk"></div>
+            <div class="leaves">
+                <div class="fruit fruit1"></div>
+                <div class="fruit fruit2"></div>
+                <div class="fruit fruit3"></div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>               
