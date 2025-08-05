@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nature Scene with Rainbow</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom, #87CEEB, #ffffff);
+      overflow: hidden;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Sun */
+    .sun {
+      position: absolute;
+      top: 50px;
+      left: 50px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, yellow 60%, orange);
+      border-radius: 50%;
+      box-shadow: 0 0 50px yellow;
+    }
+
+    /* Enhanced Rainbow with more vibrant colors */
+    .rainbow {
+      position: absolute;
+      top: 150px;
+      left: 70%;
+      width: 200px;
+      height: 100px;
+      border-radius: 50% / 100% 100% 0 0;
+      background: linear-gradient(
+        to right,
+        #ff0000 0%,     /* Red */
+        #ff8c00 14.3%,  /* Orange */
+        #ffd700 28.6%,  /* Gold/Yellow */
+        #32cd32 42.9%,  /* Lime Green */
+        #0066ff 57.1%,  /* Blue */
+        #4b0082 71.4%,  /* Indigo */
+        #8b00ff 85.7%,  /* Violet */
+        #ff69b4 100%    /* Pink transition */
+      );
+      mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+      opacity: 0;
+      transform: translateX(50px);
+      animation: rainbowEntry 3s ease-out forwards;
+      z-index: 0;
+      box-shadow: 0 5px 15px rgba(255, 0, 255, 0.3);
+    }
+
+    /* Add a secondary rainbow for double effect */
+    .rainbow::after {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: 0;
+      width: 100%;
+      height: 80%;
+      border-radius: 50% / 100% 100% 0 0;
+      background: linear-gradient(
+        to right,
+        rgba(255, 0, 0, 0.4) 0%,
+        rgba(255, 140, 0, 0.4) 14.3%,
+        rgba(255, 215, 0, 0.4) 28.6%,
+        rgba(50, 205, 50, 0.4) 42.9%,
+        rgba(0, 102, 255, 0.4) 57.1%,
+        rgba(75, 0, 130, 0.4) 71.4%,
+        rgba(139, 0, 255, 0.4) 85.7%,
+        rgba(255, 105, 180, 0.4) 100%
+      );
+      mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+    }
+
+    @keyframes rainbowEntry {
+      0% {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      50% {
+        opacity: 0.6;
+        transform: translateX(25px);
+      }
+      100% {
+        opacity: 0.9;
+        transform: translateX(0);
+      }
+    }
+
+    /* House */
+    .house {
+      position: absolute;
+      bottom: 60px;
+      left: 55%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 150px;
+      background: #cd853f;
+      border: 3px solid black;
+    }
+
+    /* Roof */
+    .roof {
+      position: absolute;
+      top: -90px;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-bottom: 90px solid #a52a2a;
+    }
+
+    /* Door */
+    .door {
+      position: absolute;
+      bottom: 0;
+      left: 80px;
+      width: 40px;
+      height: 80px;
+      background: #5c4033;
+      border: 2px solid black;
+    }
+
+    /* Window */
+    .window {
+      position: absolute;
+      top: 30px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      background: lightblue;
+      border: 2px solid black;
+    }
+
+    /* Cloud */
+    .cloud {
+      position: absolute;
+      top: 120px;
+      right: 100px;
+      width: 90px;
+      height: 55px;
+      background: white;
+      border-radius: 50px;
+      box-shadow: 30px 0 white, 15px -15px white, 45px -10px white;
+    }
+
+    /* Tree */
+    .tree {
+      position: absolute;
+      bottom: 60px;
+      left: 10%;
+      width: 30px;
+      height: 100px;
+      background: #6b4423;
+      border-radius: 15px;
+    }
+
+    .tree::before {
+      content: '';
+      position: absolute;
+      top: -70px;
+      left: -40px;
+      width: 110px;
+      height: 110px;
+      background: #2e8b57;
+      border-radius: 50%;
+      box-shadow: -25px -10px 0 #3cb371, 25px -10px 0 #3cb371;
+    }
+
+    /* Grass */
+    .grass {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 60px;
+      background: linear-gradient(to bottom, #7CFC00, #006400);
+    }
+
+    /* Rain */
+    .rain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: 12px;
+      background: #00bfff;
+      border-radius: 50%;
+      box-shadow: 
+        80px 60px #00bfff, 180px 90px #00bfff, 280px 40px #00bfff,
+        380px 70px #00bfff, 480px 50px #00bfff, 580px 90px #00bfff,
+        130px 130px #00bfff, 330px 120px #00bfff, 480px 110px #00bfff,
+        60px 160px #00bfff, 260px 150px #00bfff, 460px 170px #00bfff,
+        100px 210px #00bfff, 300px 190px #00bfff, 500px 200px #00bfff;
+      animation: rainfall 3s infinite linear;
+    }
+
+    @keyframes rainfall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="rain"></div>
+    <div class="sun"></div>
+    <div class="rainbow"></div>
+    <div class="cloud"></div>
+    <div class="tree"></div>
+    <div class="house">
+      <div class="roof"></div>
+      <div class="door"></div>
+      <div class="window"></div>
+    </div>
+    <div class="grass"></div>
+  </div>
+</body>
+</html>
